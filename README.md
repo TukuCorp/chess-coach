@@ -2,23 +2,11 @@
 
 Browser chess trainer that pairs a Stockfish engine with a Claude coach. Play a live game against the bot, or paste a PGN to review a finished game. The engine supplies evaluation and best lines; the coach turns them into short, plain-language advice framed from the player's side of the board.
 
-```mermaid
-flowchart LR
-    App["App.jsx<br/>play and coach modes"]
-    Game["useChessGame<br/>live board, bot moves, PGN"]
-    Import["useImportedGame<br/>PGN parse, review board"]
-    Analysis["useChessAnalysis<br/>on-demand engine lines"]
-    SF["Stockfish 18 WASM worker"]
-    Coach["CoachPanel"] --> Claude["services/claude.js"]
-    Claude --> API["Anthropic API"]
-    App --> Game
-    App --> Import
-    Game --> Analysis
-    Import --> Analysis
-    Analysis --> SF
-    Analysis --> Coach
-    Game --> Store["localStorage resume slot"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/architecture-light.svg">
+  <img alt="Architecture diagram" src=".github/assets/architecture-light.svg">
+</picture>
 
 ## Features
 
